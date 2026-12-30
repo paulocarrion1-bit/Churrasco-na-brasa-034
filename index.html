@@ -26,6 +26,8 @@ label{display:block;font-size:13px;color:#e5cdbd;margin:13px 0 6px}input,select,
 <div class="notice">🍖 <b>Pedidos de lançamento:</b> até 15 marmitas por dia de venda. Consulte a disponibilidade antes de finalizar.</div>
 <h2>🍽️ Nosso cardápio</h2>
 <section class="grid" id="products"></section>
+<h2>🥤 Bebidas</h2>
+<section class="grid" id="drinks"></section>
 <section class="checkout" id="checkout">
 <h2 style="margin-top:0">🛒 Seu pedido</h2><div id="cart"><p class="empty">Seu carrinho está vazio. Adicione uma marmita para começar.</p></div>
 <div class="row" style="margin-top:12px"><b>Total</b><span class="total" id="total">R$ 0,00</span></div>
@@ -43,17 +45,22 @@ label{display:block;font-size:13px;color:#e5cdbd;margin:13px 0 6px}input,select,
 <script>
 const WHATSAPP_NUMBER = "5534988373708"; // TROQUE pelo número da loja: 55 + DDD + número, somente dígitos.
 const products=[
-{id:"frango",name:"Frango na brasa",price:22,desc:"Frango na brasa com arroz, farofa e vinagrete.",emoji:"🍗"},
-{id:"mista",name:"Marmita mista",price:27,desc:"Carne bovina, frango e linguiça, com acompanhamentos.",emoji:"🥩"},
-{id:"especial",name:"Marmita especial",price:32,desc:"Uma opção mais caprichada, com acompanhamentos.",emoji:"🔥"}
+{id:"frango",name:"Frango na brasa",price:22,desc:"Frango na brasa com arroz, farofa e vinagrete.",emoji:"🍗",type:"meal"},
+{id:"mista",name:"Marmita mista",price:27,desc:"Carne bovina, frango e linguiça, com acompanhamentos.",emoji:"🥩",type:"meal"},
+{id:"especial",name:"Marmita especial",price:32,desc:"Uma opção mais caprichada, com acompanhamentos.",emoji:"🔥",type:"meal"},
+{id:"coca-lata",name:"Coca-Cola lata 350 ml",price:6,desc:"Lata gelada de 350 ml.",emoji:"🥤",type:"drink"},
+{id:"guarana-lata",name:"Guaraná lata 350 ml",price:6,desc:"Lata gelada de 350 ml.",emoji:"🥤",type:"drink"},
+{id:"coca-2l",name:"Coca-Cola 2 litros",price:14,desc:"Garrafa de 2 litros.",emoji:"🥤",type:"drink"},
+{id:"agua-500",name:"Água mineral 500 ml",price:3,desc:"Garrafa de 500 ml.",emoji:"💧",type:"drink"}
 ];
 let cart={};
 const money=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-function renderProducts(){document.getElementById("products").innerHTML=products.map(p=>`<article class="card"><div class="food">${p.emoji}</div><div class="cardbody"><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price">${money(p.price)}</div><button class="add" onclick="add('${p.id}')">Adicionar ao carrinho</button></div></article>`).join("")}
+function productCards(items){return items.map(p=>`<article class="card"><div class="food">${p.emoji}</div><div class="cardbody"><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price">${money(p.price)}</div><button class="add" onclick="add('${p.id}')">Adicionar ao carrinho</button></div></article>`).join("")}
+function renderProducts(){document.getElementById("products").innerHTML=productCards(products.filter(p=>p.type==="meal"));document.getElementById("drinks").innerHTML=productCards(products.filter(p=>p.type==="drink"))}
 function add(id){cart[id]=(cart[id]||0)+1;renderCart()}
 function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];renderCart()}
 function renderCart(){let entries=products.filter(p=>cart[p.id]);let count=entries.reduce((s,p)=>s+cart[p.id],0);document.getElementById("cart").innerHTML=entries.length?entries.map(p=>`<div class="row cartline"><div><b>${p.name}</b><br><small>${money(p.price)} cada</small></div><div class="qty"><button onclick="change('${p.id}',-1)">−</button><span>${cart[p.id]}</span><button onclick="change('${p.id}',1)">+</button></div></div>`).join(""):'<p class="empty">Seu carrinho está vazio. Adicione uma marmita para começar.</p>';document.getElementById("total").textContent=money(entries.reduce((s,p)=>s+p.price*cart[p.id],0));}
-function sendOrder(){let entries=products.filter(p=>cart[p.id]);let count=entries.reduce((s,p)=>s+cart[p.id],0);if(!count){alert("Adicione pelo menos uma marmita ao carrinho.");return}if(count>15){alert("O limite inicial é de 15 marmitas por pedido. Reduza a quantidade.");return}let name=document.getElementById("name").value.trim();if(!name){alert("Informe seu nome para continuar.");document.getElementById("name").focus();return}let delivery=document.querySelector('input[name="delivery"]:checked').value;let address=document.getElementById("address").value.trim();if(delivery.startsWith("Entrega")&&!address){alert("Informe o endereço para a entrega.");document.getElementById("address").focus();return}let payment=document.querySelector('input[name="payment"]:checked').value;let total=entries.reduce((s,p)=>s+p.price*cart[p.id],0);let lines=entries.map(p=>`• ${cart[p.id]}x ${p.name} — ${money(p.price*cart[p.id])}`).join("\n");let msg=`🔥 *NOVO PEDIDO — CHURRASCO NA BRASA 034* 🔥\n\n*Cliente:* ${name}\n\n*Itens:*\n${lines}\n\n*Quantidade:* ${count} marmita(s)\n*Total dos produtos:* ${money(total)}\n*Recebimento:* ${delivery}\n${address?`*Endereço:* ${address}\n`:""}*Pagamento:* ${payment}\n${document.getElementById("notes").value.trim()?`*Observações:* ${document.getElementById("notes").value.trim()}\n`:""}\n_Aguardando confirmação da loja._`;
+function sendOrder(){let entries=products.filter(p=>cart[p.id]);let count=entries.filter(p=>p.type==="meal").reduce((s,p)=>s+cart[p.id],0);if(!count){alert("Adicione pelo menos uma marmita ao carrinho.");return}if(count>15){alert("O limite inicial é de 15 marmitas por pedido. Reduza a quantidade.");return}let name=document.getElementById("name").value.trim();if(!name){alert("Informe seu nome para continuar.");document.getElementById("name").focus();return}let delivery=document.querySelector('input[name="delivery"]:checked').value;let address=document.getElementById("address").value.trim();if(delivery.startsWith("Entrega")&&!address){alert("Informe o endereço para a entrega.");document.getElementById("address").focus();return}let payment=document.querySelector('input[name="payment"]:checked').value;let total=entries.reduce((s,p)=>s+p.price*cart[p.id],0);let lines=entries.map(p=>`• ${cart[p.id]}x ${p.name} — ${money(p.price*cart[p.id])}`).join("\n");let msg=`🔥 *NOVO PEDIDO — CHURRASCO NA BRASA 034* 🔥\n\n*Cliente:* ${name}\n\n*Itens:*\n${lines}\n\n*Quantidade de marmitas:* ${count}\n*Total dos produtos:* ${money(total)}\n*Recebimento:* ${delivery}\n${address?`*Endereço:* ${address}\n`:""}*Pagamento:* ${payment}\n${document.getElementById("notes").value.trim()?`*Observações:* ${document.getElementById("notes").value.trim()}\n`:""}\n_Aguardando confirmação da loja._`;
 if(WHATSAPP_NUMBER==="5500000000000"){alert("Antes de divulgar, configure o número de WhatsApp da loja no arquivo index.html. Procure WHATSAPP_NUMBER e substitua pelo número com 55 + DDD + telefone.");return}
 window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank")}
 renderProducts();renderCart();
