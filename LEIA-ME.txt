@@ -1,0 +1,24 @@
+CHURRASCO NA BRASA 034 — primeira versão
+==========================================
+
+COMO CONFIGURAR
+O WhatsApp já está configurado para o número informado: +55 34 98837-3708.
+Se precisar trocar futuramente, edite a constante WHATSAPP_NUMBER no index.html.
+
+COMO TESTAR
+- Abra index.html no navegador do celular ou computador.
+- Adicione produtos, preencha nome, forma de recebimento e pagamento.
+- Ao enviar, o WhatsApp abre com o pedido pronto para enviar.
+
+PUBLICAR ONLINE
+- Envie index.html para um repositório GitHub.
+- Ative GitHub Pages em Settings > Pages > Deploy from a branch > main > /(root).
+- Aguarde a URL aparecer em Settings > Pages.
+- Compartilhe essa URL no Instagram e WhatsApp.
+
+IMPORTANTE
+- Esta versão não processa pagamentos nem calcula frete.
+- A opção entrega registra endereço e informa que o frete será combinado à parte.
+- O limite de 15 é aplicado por pedido no navegador; não é um estoque compartilhado entre clientes.
+- Confirme disponibilidade e pedido manualmente no WhatsApp.
+- Use fotos reais dos produtos quando começar a vender.
