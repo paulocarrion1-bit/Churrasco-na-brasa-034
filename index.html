@@ -1,81 +1,107 @@
-<!doctype html>
+ <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#17110f">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111111">
 <title>Churrasco na Brasa 034 | Pedidos</title>
 <style>
-:root{--bg:#100d0c;--panel:#1c1715;--orange:#ff8a24;--yellow:#ffc247;--text:#fff8f0;--muted:#c9b9ad}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:26px 18px 22px;text-align:center;background:radial-gradient(ellipse at top,#612414 0,#24120d 50%,#100d0c 100%);border-bottom:1px solid #513023}
-.logo{font-weight:1000;font-size:clamp(25px,7vw,42px);line-height:1;text-transform:uppercase;letter-spacing:-1.5px;text-shadow:0 3px 0 #6d2115}.logo span{color:var(--yellow)}.tag{margin:10px 0 0;color:#f1c6a4}
-.wrap{max-width:980px;margin:auto;padding:18px 14px 110px}.notice{background:#2a1c16;border:1px solid #70401f;border-radius:14px;padding:13px;margin-bottom:18px;color:#ffe0bd;font-size:14px}
-h2{font-size:21px;margin:20px 2px 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
-.card{background:var(--panel);border:1px solid #3a2a23;border-radius:17px;overflow:hidden;display:flex;flex-direction:column}
-.food{height:145px;display:grid;place-items:center;font-size:62px;background:linear-gradient(135deg,#442014,#1c1512);position:relative}.food:after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,#1c1715)}
-.cardbody{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}.card h3{margin:0;font-size:18px}.desc{color:var(--muted);font-size:13px;min-height:34px}.price{font-size:23px;font-weight:900;color:var(--yellow)}
-button{border:0;border-radius:11px;padding:12px 14px;font-weight:800;font-size:15px;cursor:pointer}.add{background:var(--orange);color:#24110a;margin-top:auto}.checkout{background:var(--panel);border:1px solid #493329;border-radius:17px;padding:16px;margin-top:24px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.qty{display:flex;align-items:center;gap:8px}.qty button{padding:5px 11px;background:#3b2b24;color:#fff;font-size:18px}.qty span{min-width:18px;text-align:center;font-weight:800}
-label{display:block;font-size:13px;color:#e5cdbd;margin:13px 0 6px}input,textarea{width:100%;background:#100d0c;color:#fff;border:1px solid #574034;border-radius:10px;padding:12px;font:inherit}textarea{min-height:68px;resize:vertical}.choice{display:flex;gap:10px;flex-wrap:wrap}.choice label{display:flex;gap:7px;align-items:center;background:#2b211c;border:1px solid #4b382d;border-radius:10px;padding:10px;margin:0;color:#fff}.choice input{width:auto}
-.total{font-size:24px;font-weight:900;color:var(--yellow)}.send{width:100%;background:#20b85a;color:#071b0d;font-size:17px;margin-top:16px}.hint{font-size:12px;color:var(--muted);line-height:1.5}.empty{color:var(--muted);padding:10px 0}.cartline{padding:9px 0;border-bottom:1px solid #3a2a23}.foot{text-align:center;color:#8f7c70;font-size:12px;margin-top:24px}
-@media(min-width:700px){header{padding:34px}.wrap{padding-top:26px}}
-</style></head>
+:root{--bg:#101010;--panel:#1d1d1d;--panel2:#28221d;--orange:#ff8a00;--yellow:#ffc21a;--muted:#b9b9b9;--green:#25d366}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:16px/1.45 Arial,sans-serif}
+header{padding:22px 16px;background:linear-gradient(135deg,#21170e,#111);border-bottom:2px solid var(--orange)}
+.wrap{max-width:760px;margin:auto;padding:0 14px}
+.brand{font-weight:900;line-height:1.05;font-size:clamp(27px,7vw,42px);color:var(--orange)}.brand span{display:block;color:var(--yellow);font-size:.75em}
+.tag{color:#eee;margin-top:8px}.section{margin:16px 0;background:var(--panel);border-radius:16px;padding:16px}
+h2{font-size:20px;color:var(--yellow);margin:0 0 12px}h3{margin:0 0 5px;font-size:17px}
+.address{background:#292019;border:1px solid #52351a}.address p{margin:4px 0;color:#eee}
+a{color:#ffb13b}.tabs{display:flex;gap:8px;margin:16px 0}.tabs button{flex:1}
+button,.btn{border:0;border-radius:10px;padding:11px 13px;font-weight:700;font-size:14px;cursor:pointer}
+button.primary{background:var(--orange);color:#17100a}button.secondary{background:#333;color:white;border:1px solid #555}button:active{transform:scale(.98)}
+.products{display:grid;grid-template-columns:1fr;gap:10px}.product{display:flex;align-items:center;gap:12px;background:#242424;border-radius:13px;padding:12px}
+.emoji{width:58px;height:58px;display:grid;place-items:center;background:#382719;border-radius:12px;font-size:29px;flex-shrink:0}
+.product-info{flex:1;min-width:0}.desc{font-size:13px;color:var(--muted)}.price{color:var(--yellow);font-weight:800;margin-top:4px}
+.cart-row,.summary-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #393939}
+.qty{display:flex;align-items:center;gap:8px}.qty button{padding:5px 10px}
+label{display:block;font-size:14px;font-weight:700;margin:12px 0 5px}input,select,textarea{width:100%;padding:12px;border-radius:9px;border:1px solid #555;background:#303030;color:white;font:inherit}
+textarea{min-height:75px;resize:vertical}.choice{display:flex;flex-wrap:wrap;gap:8px}.choice label{font-weight:400;margin:5px 0;display:flex;align-items:center;gap:6px;background:#303030;border-radius:9px;padding:9px}.choice input{width:auto}
+.green{background:var(--green);color:#09220f;width:100%;font-size:16px}.notice{color:#ccc;font-size:13px}.owner{border:1px solid #704313;background:#21180f}.owner button{width:100%;margin:5px 0}.footer{text-align:center;color:#aaa;padding:22px 10px}.hidden{display:none!important}
+@media(min-width:600px){.products{grid-template-columns:1fr 1fr}.product{align-items:center}}
+</style>
+</head>
 <body>
-<header><div class="logo">🔥 Churrasco <span>na Brasa</span> 034</div><p class="tag">O verdadeiro sabor do churrasco na sua mesa!</p></header>
+<header><div class="wrap"><div class="brand">🔥 CHURRASCO <span>NA BRASA 034</span></div><div class="tag">Sabor de verdade na brasa!</div></div></header>
 <main class="wrap">
-<div class="notice">🍖 <b>Pedidos de lançamento:</b> até 15 marmitas por dia de venda. Consulte a disponibilidade antes de finalizar.</div>
-<h2>🍽️ Nosso cardápio</h2>
-<section class="grid" id="products"></section>
-<section class="checkout" id="checkout">
-<h2 style="margin-top:0">🛒 Seu pedido</h2><div id="cart"><p class="empty">Seu carrinho está vazio. Adicione uma marmita para começar.</p></div>
-<div class="row" style="margin-top:12px"><b>Total</b><span class="total" id="total">R$ 0,00</span></div>
-<h2>📋 Dados para o pedido</h2>
-<label for="name">Seu nome *</label><input id="name" placeholder="Digite seu nome" autocomplete="name">
-<label for="phone">Seu WhatsApp com DDD *</label><input id="phone" type="tel" placeholder="Ex.: 34999999999" autocomplete="tel">
-<label>Como deseja receber?</label><div class="choice"><label><input type="radio" name="delivery" value="Retirada no local" checked> Retirada</label><label><input type="radio" name="delivery" value="Entrega por aplicativo (frete à parte)"> Entrega por aplicativo</label></div>
-<label for="address">Endereço (se escolher entrega)</label><input id="address" placeholder="Rua, número, bairro e referência">
-<label>Forma de pagamento</label><div class="choice"><label><input type="radio" name="payment" value="Pix" checked> Pix</label><label><input type="radio" name="payment" value="Dinheiro na retirada"> Dinheiro na retirada</label></div>
-<label for="notes">Observações (opcional)</label><textarea id="notes" placeholder="Ex.: ponto da carne, troco..."></textarea>
-<p class="hint">O frete é combinado à parte. O pedido só fica confirmado após a loja responder pelo WhatsApp.</p>
-<button class="send" onclick="sendOrder()">Enviar pedido pelo WhatsApp</button>
+<section class="section address">
+<h2>📍 Onde estamos</h2>
+<p>Humberto Tadeu Jordão, 855 — Bairro Goiás</p><p>Araguari - MG | CEP 38442-075</p>
+<p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Humberto+Tadeu+Jord%C3%A3o+855+Bairro+Goi%C3%A1s+Araguari+MG">Ver localização no Google Maps ↗</a></p>
 </section>
-<p class="foot">CHURRASCO NA BRASA 034 • Feito com sabor e capricho 🔥</p>
+<section class="section">
+<h2>🍖 Faça seu pedido</h2>
+<div class="tabs">
+<button class="primary" data-tab="Marmitas">Marmitas</button><button class="secondary" data-tab="Combos">Combos</button><button class="secondary" data-tab="Bebidas">Bebidas</button>
+</div>
+<div id="products" class="products"></div>
+</section>
+<section class="section">
+<h2>🛒 Seu carrinho</h2><div id="cart"><p class="notice">Seu carrinho está vazio. Adicione produtos acima.</p></div>
+<div class="summary-row"><strong>Total</strong><strong id="total" class="price">R$ 0,00</strong></div>
+</section>
+<section class="section">
+<h2>📦 Dados para finalizar</h2>
+<form id="orderForm">
+<label for="customer">Seu nome</label><input id="customer" required placeholder="Digite seu nome">
+<label for="phone">Seu WhatsApp com DDD</label><input id="phone" required inputmode="tel" placeholder="Ex.: 34999999999">
+<label>Como deseja receber?</label>
+<div class="choice"><label><input type="radio" name="receive" value="Retirada no endereço" checked> Retirada</label><label><input type="radio" name="receive" value="Entrega por aplicativo"> Entrega por aplicativo</label></div>
+<div id="deliveryBox" class="hidden"><label for="deliveryAddress">Endereço para entrega</label><input id="deliveryAddress" placeholder="Rua, número, bairro e referência"></div>
+<label>Forma de pagamento</label>
+<div class="choice">
+<label><input type="radio" name="payment" value="Pix" checked> Pix</label>
+<label><input type="radio" name="payment" value="Dinheiro"> Dinheiro</label>
+<label><input type="radio" name="payment" value="Cartão de débito"> Débito</label>
+<label><input type="radio" name="payment" value="Cartão de crédito"> Crédito</label>
+</div>
+<p class="notice">Pix será combinado pelo WhatsApp. Cartões pagos na maquininha. Não há pagamento online pelo site.</p>
+<label for="notes">Observações</label><textarea id="notes" placeholder="Alguma observação sobre seu pedido?"></textarea>
+<button class="green" type="submit">Enviar pedido pelo WhatsApp</button>
+<p class="notice">O pedido será enviado à loja e ficará aguardando confirmação. Entrega e taxa são combinadas à parte.</p>
+</form>
+</section>
+<section class="section owner">
+<h2>📲 Atendimento da loja</h2>
+<p class="notice">Digite o WhatsApp do cliente com DDD. Os botões abrem uma mensagem pronta; confira e toque em Enviar no WhatsApp.</p>
+<label for="clientPhone">WhatsApp do cliente</label><input id="clientPhone" inputmode="tel" placeholder="Ex.: 34999999999">
+<button class="primary" data-status="Pedido recebido">Pedido recebido</button>
+<button class="primary" data-status="Seu pedido está em preparo">Em preparo</button>
+<button class="primary" data-status="Seu pedido está pronto para retirada/entrega">Pedido pronto</button>
+</section>
 </main>
+<footer class="footer">🔥 CHURRASCO NA BRASA 034<br>Sabor de verdade na brasa!</footer>
 <script>
-const WHATSAPP_NUMBER = "5534988373708";
-const products=[
-{id:"frango",name:"Frango na brasa",price:22,desc:"Frango na brasa com arroz, farofa e vinagrete.",emoji:"🍗"},
-{id:"mista",name:"Marmita mista",price:27,desc:"Carne bovina, frango e linguiça, com acompanhamentos.",emoji:"🥩"},
-{id:"especial",name:"Marmita especial",price:32,desc:"Uma opção mais caprichada, com acompanhamentos.",emoji:"🔥"}
+const STORE='5534988373708';
+const items=[
+{name:'Frango na Brasa',price:22,desc:'Marmita de frango assado na brasa',emoji:'🍗',cat:'Marmitas'},
+{name:'Marmita Mista',price:27,desc:'Uma opção saborosa de churrasco',emoji:'🥩',cat:'Marmitas'},
+{name:'Marmita Especial',price:32,desc:'Nossa opção especial da brasa',emoji:'🔥',cat:'Marmitas'},
+{name:'Combo Frango na Brasa',price:27,desc:'Marmita de frango + Coca-Cola lata',emoji:'🍗🥤',cat:'Combos'},
+{name:'Combo Churrasco Misto',price:31,desc:'Marmita mista + Guaraná lata',emoji:'🥩🥤',cat:'Combos'},
+{name:'Combo Especial da Brasa',price:37,desc:'Marmita especial + Coca-Cola lata',emoji:'🔥🥤',cat:'Combos'},
+{name:'Combo Dupla na Brasa',price:62,desc:'2 marmitas mistas + 2 refrigerantes',emoji:'🍱🍱',cat:'Combos'},
+{name:'Combo Família na Brasa',price:93,desc:'3 marmitas mistas + 3 refrigerantes',emoji:'👨‍👩‍👧‍👦',cat:'Combos'},
+{name:'Coca-Cola 350 ml',price:6,desc:'Lata',emoji:'🥤',cat:'Bebidas'},
+{name:'Guaraná 350 ml',price:5,desc:'Lata',emoji:'🥤',cat:'Bebidas'},
+{name:'Fanta Laranja 350 ml',price:5,desc:'Lata',emoji:'🥤',cat:'Bebidas'},
+{name:'Sprite 350 ml',price:5,desc:'Lata',emoji:'🥤',cat:'Bebidas'}
 ];
-let cart={};
-const money=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-function productCards(items){return items.map(p=>`<article class="card"><div class="food">${p.emoji}</div><div class="cardbody"><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price">${money(p.price)}</div><button class="add" onclick="add('${p.id}')">Adicionar ao carrinho</button></div></article>`).join("")}
-function renderProducts(){document.getElementById("products").innerHTML=productCards(products)}
-function add(id){cart[id]=(cart[id]||0)+1;renderCart()}
-function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];renderCart()}
-function renderCart(){let entries=products.filter(p=>cart[p.id]);document.getElementById("cart").innerHTML=entries.length?entries.map(p=>`<div class="row cartline"><div><b>${p.name}</b><br><small>${money(p.price)} cada</small></div><div class="qty"><button onclick="change('${p.id}',-1)">−</button><span>${cart[p.id]}</span><button onclick="change('${p.id}',1)">+</button></div></div>`).join(""):'<p class="empty">Seu carrinho está vazio. Adicione uma marmita para começar.</p>';document.getElementById("total").textContent=money(entries.reduce((s,p)=>s+p.price*cart[p.id],0))}
-function customerLink(phone,message){return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`}
-function sendOrder(){
-let entries=products.filter(p=>cart[p.id]);let count=entries.reduce((s,p)=>s+cart[p.id],0);
-if(!count){alert("Adicione pelo menos uma marmita ao carrinho.");return}
-if(count>15){alert("O limite inicial é de 15 marmitas por pedido.");return}
-let name=document.getElementById("name").value.trim();
-if(!name){alert("Informe seu nome para continuar.");document.getElementById("name").focus();return}
-let phone=document.getElementById("phone").value.replace(/\D/g,"");
-if(phone.length<10||phone.length>13){alert("Informe um WhatsApp válido com DDD. Ex.: 34999999999");document.getElementById("phone").focus();return}
-let delivery=document.querySelector('input[name="delivery"]:checked').value;
-let address=document.getElementById("address").value.trim();
-if(delivery.startsWith("Entrega")&&!address){alert("Informe o endereço para a entrega.");document.getElementById("address").focus();return}
-let payment=document.querySelector('input[name="payment"]:checked').value;
-let total=entries.reduce((s,p)=>s+p.price*cart[p.id],0);
-let lines=entries.map(p=>`• ${cart[p.id]}x ${p.name} — ${money(p.price*cart[p.id])}`).join("\n");
-let customer="55"+phone;
-let accepted=customerLink(customer,`Olá, ${name}! 🔥 Seu pedido na Churrasco na Brasa 034 foi recebido e ACEITO. Em breve enviaremos novas informações. Obrigado!`);
-let preparing=customerLink(customer,`Olá, ${name}! 🔥 Seu pedido já está EM PREPARO na Churrasco na Brasa 034. Avisaremos quando estiver pronto!`);
-let ready=customerLink(customer,`Olá, ${name}! 🔥 Seu pedido está PRONTO! ${delivery.startsWith("Retirada")?"Pode vir retirar na Churrasco na Brasa 034.":"Estamos organizando a entrega."} Obrigado pela preferência!`);
-let msg=`🔥 *NOVO PEDIDO — CHURRASCO NA BRASA 034* 🔥\n\n*Cliente:* ${name}\n*WhatsApp do cliente:* ${customer}\n\n*Itens:*\n${lines}\n\n*Quantidade de marmitas:* ${count}\n*Total dos produtos:* ${money(total)}\n*Recebimento:* ${delivery}\n${address?`*Endereço:* ${address}\n`:""}*Pagamento:* ${payment}\n${document.getElementById("notes").value.trim()?`*Observações:* ${document.getElementById("notes").value.trim()}\n`:""}\n*ATALHOS PARA RESPONDER AO CLIENTE:*\n1️⃣ Pedido aceito: ${accepted}\n2️⃣ Em preparo: ${preparing}\n3️⃣ Pedido pronto: ${ready}\n\n_Toque no atalho desejado, confira a mensagem e aperte Enviar. O pedido só fica confirmado depois que a loja enviar a confirmação._`;
-window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank");
-}
+let current='Marmitas';let cart={};
+const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function renderProducts(){document.querySelectorAll('[data-tab]').forEach(b=>{b.className=b.dataset.tab===current?'primary':'secondary'});document.getElementById('products').innerHTML=items.filter(x=>x.cat===current).map(x=>`<article class="product"><div class="emoji">${x.emoji}</div><div class="product-info"><h3>${x.name}</h3><div class="desc">${x.desc}</div><div class="price">${money(x.price)}</div></div><button class="primary" data-add="${x.name}">+ Adicionar</button></article>`).join('');document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;renderCart()})}
+function renderCart(){let entries=Object.entries(cart).filter(([,q])=>q>0);let total=entries.reduce((s,[name,q])=>s+items.find(x=>x.name===name).price*q,0);document.getElementById('cart').innerHTML=entries.length?entries.map(([name,q])=>{let x=items.find(i=>i.name===name);return `<div class="cart-row"><div><strong>${name}</strong><div class="desc">${money(x.price)} cada</div></div><div class="qty"><button class="secondary" data-minus="${name}">−</button><strong>${q}</strong><button class="secondary" data-plus="${name}">+</button></div></div>`}).join(''):'<p class="notice">Seu carrinho está vazio. Adicione produtos acima.</p>';document.getElementById('total').textContent=money(total);document.querySelectorAll('[data-minus]').forEach(b=>b.onclick=()=>{let n=b.dataset.minus;cart[n]--;if(cart[n]<=0)delete cart[n];renderCart()});document.querySelectorAll('[data-plus]').forEach(b=>b.onclick=()=>{let n=b.dataset.plus;cart[n]++;renderCart()})}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{current=b.dataset.tab;renderProducts()});
+document.querySelectorAll('input[name="receive"]').forEach(r=>r.onchange=()=>document.getElementById('deliveryBox').classList.toggle('hidden',document.querySelector('input[name="receive"]:checked').value!=='Entrega por aplicativo'));
+document.getElementById('orderForm').onsubmit=e=>{e.preventDefault();let entries=Object.entries(cart).filter(([,q])=>q>0);if(!entries.length){alert('Adicione pelo menos um produto ao carrinho.');return}let name=document.getElementById('customer').value.trim(),phone=document.getElementById('phone').value.trim(),receive=document.querySelector('input[name="receive"]:checked').value,payment=document.querySelector('input[name="payment"]:checked').value,address=document.getElementById('deliveryAddress').value.trim(),notes=document.getElementById('notes').value.trim();if(receive==='Entrega por aplicativo'&&!address){alert('Informe o endereço de entrega.');return}let total=0;let lines=entries.map(([n,q])=>{let x=items.find(i=>i.name===n);total+=x.price*q;return `• ${n} — ${q} x ${money(x.price)} = ${money(x.price*q)}`});let msg=`🔥 *NOVO PEDIDO — CHURRASCO NA BRASA 034*%0A%0A*Cliente:* ${name}%0A*WhatsApp:* ${phone}%0A%0A*Itens:*%0A${lines.join('%0A')}%0A%0A*Total:* ${money(total)}%0A*Recebimento:* ${receive}${receive==='Entrega por aplicativo'?`%0A*Endereço:* ${address}`:''}%0A*Pagamento:* ${payment}%0A*Observações:* ${notes||'Nenhuma'}%0A%0A_Aguardando confirmação da loja._`;window.open(`https://wa.me/${STORE}?text=${encodeURIComponent(decodeURIComponent(msg))}`,'_blank')};
+document.querySelectorAll('[data-status]').forEach(b=>b.onclick=()=>{let phone=document.getElementById('clientPhone').value.replace(/\D/g,'');if(!phone){alert('Digite o WhatsApp do cliente com DDD.');return}if(phone.startsWith('0'))phone=phone.slice(1);if(!phone.startsWith('55'))phone='55'+phone;let message=`Olá! Churrasco na Brasa 034: ${b.dataset.status}. Obrigado pela preferência!`;window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`,'_blank')});
 renderProducts();renderCart();
-</script></body></html>
+</script>
+</body></html>
